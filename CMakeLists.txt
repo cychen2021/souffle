@@ -479,5 +479,26 @@ if (CHECK_OS_RESULT EQUAL 0)
       # SET(CPACK_RPM_PACKAGE_AUTOREQPROV "no")
       INCLUDE(CPack)
     endif()
+
+    if (CHECK_OS_OUTPUT MATCHES "SUSE")
+      SET(CPACK_RPM_PACKAGE_GROUP "Unspecified")
+      SET(CPACK_RPM_PACKAGE_LICENSE "UPL-1.0 License")
+      SET(CPACK_RPM_PACKAGE_VENDOR "Souffle-lang")
+      SET(CPACK_RPM_PACKAGE_DESCRIPTION "${CPACK_PACKAGE_DESCRIPTION}")
+
+      # Generate RPM packages
+      SET(CPACK_GENERATOR "RPM")
+
+      # --------------------------------------------------
+      # Variables relevent to RPM packages
+      # --------------------------------------------------
+
+      # Specifying runtime dependencies
+      # mcpp is not available in standard openSUSE repositories
+      set(CPACK_RPM_PACKAGE_REQUIRES "gcc-c++ >= 8, libffi-devel, ncurses-devel, sqlite3-devel, zlib-devel, python3")
+
+      # Note: By default automatic dependency detection is enabled by rpm generator.
+      INCLUDE(CPack)
+    endif()
 endif()
 endif()

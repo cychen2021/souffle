@@ -33,6 +33,9 @@ jobs:
           - release: fedora-43
             extension: ".rpm"
             OS-name: "fedora/43"
+          - release: opensuse-leap-160
+            extension: ".rpm"
+            OS-name: "opensuse-leap/16.0"
 
     runs-on: ubuntu-latest
     steps:
